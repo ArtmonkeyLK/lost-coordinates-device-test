@@ -1,6 +1,4 @@
 {
-  "version": "0.1.5",
-  "builtAt": "2026-12-02T04:40:21.191Z",
-  "label": "0.1.5+202612020440",
-  "name": "lost-coordinates"
+  "name": "lost-coordinates",
+  "version": "0.9.1"
 }
