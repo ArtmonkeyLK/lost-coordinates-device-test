@@ -5,15 +5,25 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
   <link rel="icon" href="data:," />
   <title>Lost Coordinates · 失落坐标</title>
-  <!-- CrazyGames SDK v3 由 src/platform/crazygames.ts 动态加载（失败自动降级 mock，不阻塞首屏） -->
-  <script type="module" crossorigin src="./assets/index-BUlXWquJ.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-DtUJk4yJ.css">
+  <!-- CrazyGames SDK v3（官方推荐写在 head）。async：不阻塞首屏；失败/被拦截/非 CG 域由 src/platform/crazygames.ts 等待到超时后降级 mock。
+       onerror 只记一个标志，让启动逻辑立刻知道加载失败、不必等超时。 -->
+  <script id="cg-sdk" async src="https://sdk.crazygames.com/crazygames-sdk-v3.js" onerror="window.__cgSdkFailed=true"></script>
+  <script type="module" crossorigin src="./assets/index-DbHVM75Q.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DXDiVaCd.css">
 </head>
 <body>
+  <!-- 品牌加载画面：纯 HTML+CSS，不依赖素材；核心美术就绪后由 main.ts 淡出（BUG-018） -->
+  <div id="boot" role="status" aria-live="polite">
+    <h1 class="boot-name">LOST<br>COORDINATES</h1>
+    <div class="boot-sub">失落坐标</div>
+    <div class="boot-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+  </div>
   <div id="app">
+    <div id="safe-probe" aria-hidden="true"></div>
     <canvas id="bg" aria-hidden="true"></canvas>
     <canvas id="board" aria-label="game board"></canvas>
     <div id="ui"></div>
+    <canvas id="fx" aria-hidden="true"></canvas>
   </div>
 </body>
 </html>
