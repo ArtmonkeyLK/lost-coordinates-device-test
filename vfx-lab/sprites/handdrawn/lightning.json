@@ -1,0 +1,87 @@
+{
+  "id": "lightning",
+  "effect": "雷电",
+  "file": "lightning.png",
+  "loop": false,
+  "sheetWidth": 1024,
+  "sheetHeight": 1024,
+  "frameWidth": 128,
+  "frameHeight": 128,
+  "columns": 8,
+  "rows": 8,
+  "frameCount": 64,
+  "fps": 30,
+  "frameOrder": "row-major, left to right, top to bottom, starting at top-left",
+  "alpha": "straight",
+  "blend": "normal",
+  "source": "handdrawn-ai-assisted",
+  "phases": [
+    {
+      "name": "预兆 omen",
+      "frames": [
+        0,
+        9
+      ],
+      "desc": "顶部淡紫柔光 + 白色小四角星 + 小光点；v2 外围加约 2.5px 的半透明深紫描边 #4a3a7a，浅色背景上可见"
+    },
+    {
+      "name": "劈下 strike",
+      "frames": [
+        10,
+        19
+      ],
+      "desc": "闪电从顶部向下生长，到底出现金色落点星"
+    },
+    {
+      "name": "闪烁 flicker",
+      "frames": [
+        20,
+        41
+      ],
+      "desc": "v2.1 三次闪烁，暗帧为 23、30、36，亮帧为 20、26–27、33、39；每个暗帧前后各有过渡帧。闪烁只改变 alpha，暗帧 alpha 约 31%，RGB 保持暖白、淡紫、天蓝。",
+      "alphaByFrame": {
+        "20": 1.0,
+        "21": 0.77,
+        "22": 0.54,
+        "23": 0.31,
+        "24": 0.54,
+        "25": 0.77,
+        "26": 1,
+        "27": 1,
+        "28": 0.77,
+        "29": 0.54,
+        "30": 0.31,
+        "31": 0.54,
+        "32": 0.77,
+        "33": 1,
+        "34": 0.77,
+        "35": 0.54,
+        "36": 0.31,
+        "37": 0.54,
+        "38": 0.77,
+        "39": 1,
+        "40": 0.95,
+        "41": 0.9
+      }
+    },
+    {
+      "name": "消散 dissipate",
+      "frames": [
+        42,
+        63
+      ],
+      "desc": "闪电 42–45 帧仅降低透明度淡出，散成小星和光点后淡出"
+    }
+  ],
+  "anchor": {
+    "x": 0.5,
+    "y": 0.86,
+    "note": "建议以落点金色星为对齐点"
+  },
+  "aiInputs": [
+    "_src/ai_lightning_key.jpg",
+    "_src/ai_sparkle_stars.jpg"
+  ],
+  "pipeline": "_src/build_lightning.py",
+  "version": "2.1"
+}

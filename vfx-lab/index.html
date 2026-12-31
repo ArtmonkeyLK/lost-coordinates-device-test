@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <link rel="icon" href="data:," />
+    <title>云端宇宙 VFX Library — 双风格 Three.js 特效演示与烘焙台</title>
+    <script type="module" crossorigin src="./assets/index-DkH9l6Ji.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CkRFsNzP.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="vfx-canvas"></canvas>
+      <aside id="sidebar">
+        <header class="brand">
+          <div class="brand-title">云端宇宙 VFX Lab</div>
+          <div class="brand-sub">Realistic &amp; Cartoon · three.quarks · Canvas2D Baker</div>
+        </header>
+        <div class="hud-stats" id="hud-stats">
+          <div class="stat"><span class="label">FPS</span><span class="value" id="stat-fps">--</span></div>
+          <div class="stat"><span class="label">粒子</span><span class="value" id="stat-particles">0</span></div>
+          <div class="stat"><span class="label">上限</span><span class="value" id="stat-cap">2000</span></div>
+        </div>
+        <div class="toolbar">
+          <button id="btn-style" class="btn primary">风格: Realistic</button>
+          <button id="btn-post" class="btn">后处理: 开</button>
+          <button id="btn-play" class="btn">重播 / 触发</button>
+          <button id="btn-stop" class="btn">柔和停止</button>
+          <button id="btn-quality" class="btn">画质: High</button>
+          <button id="btn-bg" class="btn">场景: 浮岛</button>
+          <button id="btn-stress" class="btn accent">全效果压力</button>
+          <button id="btn-bake" class="btn">烘焙 Canvas2D</button>
+        </div>
+        <div class="preset-io">
+          <button id="btn-export-preset" class="btn sm">导出 JSON</button>
+          <button id="btn-import-file" class="btn sm">上传 JSON</button>
+          <button id="btn-import-paste" class="btn sm">粘贴 JSON</button>
+          <input id="file-import-input" type="file" accept="application/json,.json" hidden />
+        </div>
+        <nav class="cat-tabs" id="cat-tabs"></nav>
+        <div class="effect-list" id="effect-list"></div>
+        <footer class="hint">
+          点击场景：触发「点击涟漪 + 放置星尘」<br />
+          拖动：旋转视角 · 滚轮：缩放
+        </footer>
+        <div class="credits" id="credits-box">
+          <div>Credits: VFX by <a href="https://vinish.dev/free-vfx" target="_blank" rel="noreferrer">vinish.dev</a> (https://vinish.dev/free-vfx), CC BY 4.0</div>
+          <div>Handdrawn (lightning/sparkle_burst/magic_aura/shockwave): AI 辅助合成（GenerateImage + Python/Pillow/NumPy，v2.1，见 <a data-asset-link="sprites/handdrawn/AI-NOTICE.md" href="./sprites/handdrawn/AI-NOTICE.md" target="_blank" rel="noreferrer">AI-NOTICE.md</a>）</div>
+        </div>
+      </aside>
+      <div id="gui-host"></div>
+      <div id="toast" class="toast" hidden></div>
+      <div id="bake-modal" class="modal" hidden>
+        <div class="modal-card">
+          <div class="modal-head">
+            <span id="bake-title">Canvas 2D 精灵表烘焙预览</span>
+            <button id="bake-close" class="btn sm">关闭</button>
+          </div>
+          <div class="bake-body">
+            <div class="bake-col">
+              <div class="bake-label">实时 Canvas 2D 播放器预览</div>
+              <canvas id="bake-preview-canvas" width="256" height="256"></canvas>
+            </div>
+            <div class="bake-col">
+              <div class="bake-label">烘焙精灵表缩略图</div>
+              <img id="bake-sheet-img" alt="Baked Sprite Sheet" />
+            </div>
+          </div>
+          <div class="bake-meta" id="bake-meta"></div>
+          <div class="bake-actions">
+            <button id="btn-dl-png" class="btn primary">下载 PNG 精灵表</button>
+            <button id="btn-dl-json" class="btn">下载 JSON 帧数据</button>
+          </div>
+        </div>
+      </div>
+      <div id="paste-modal" class="modal" hidden>
+        <div class="modal-card">
+          <div class="modal-head">
+            <span>粘贴 Preset JSON</span>
+            <button id="paste-close" class="btn sm">关闭</button>
+          </div>
+          <textarea id="paste-textarea" rows="10" placeholder='{"style":"cartoon","color":"#ffe699"}'></textarea>
+          <div class="bake-actions">
+            <button id="btn-paste-apply" class="btn primary">应用 Preset</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
