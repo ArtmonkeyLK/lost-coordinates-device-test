@@ -1,0 +1,39 @@
+{
+  "id": "magic_aura",
+  "effect": "魔法光环",
+  "file": "magic_aura.png",
+  "loop": true,
+  "sheetWidth": 1024,
+  "sheetHeight": 1024,
+  "frameWidth": 128,
+  "frameHeight": 128,
+  "columns": 8,
+  "rows": 8,
+  "frameCount": 64,
+  "fps": 30,
+  "frameOrder": "row-major, left to right, top to bottom, starting at top-left",
+  "alpha": "straight",
+  "blend": "normal",
+  "source": "handdrawn-ai-assisted",
+  "phases": [
+    {
+      "name": "循环 loop",
+      "frames": [
+        0,
+        63
+      ],
+      "desc": "俯视略斜的椭圆水粉光环，淡紫、暖金、天蓝；环上花纹随旋转沿环流动，椭圆朝向固定；每循环呼吸两次（大小 ±3.5%、透明度起伏）；环上 6 个小光点跟随旋转并闪烁。第 63 帧接回第 0 帧无缝。v2.1 增加俯视透视：前沿（下方）稍亮、稍粗、稍宽，后沿（上方）稍淡、稍细、稍窄"
+    }
+  ],
+  "anchor": {
+    "x": 0.5,
+    "y": 0.5,
+    "note": "中心对齐，俯视地面光环"
+  },
+  "aiInputs": [
+    "_src/ai_magic_aura.jpg",
+    "_src/ai_sparkle_stars.jpg"
+  ],
+  "pipeline": "_src/build_aura.py",
+  "version": "2.1"
+}

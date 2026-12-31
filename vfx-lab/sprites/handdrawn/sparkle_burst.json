@@ -1,0 +1,75 @@
+{
+  "id": "sparkle_burst",
+  "effect": "闪光星芒爆发",
+  "file": "sparkle_burst.png",
+  "loop": false,
+  "sheetWidth": 1024,
+  "sheetHeight": 1024,
+  "frameWidth": 128,
+  "frameHeight": 128,
+  "columns": 8,
+  "rows": 8,
+  "frameCount": 64,
+  "fps": 30,
+  "frameOrder": "row-major, left to right, top to bottom, starting at top-left",
+  "alpha": "straight",
+  "blend": "normal",
+  "source": "handdrawn-ai-assisted",
+  "phases": [
+    {
+      "name": "起势 anticipation",
+      "frames": [
+        0,
+        3
+      ],
+      "desc": "中心小白星放大"
+    },
+    {
+      "name": "爆开 burst",
+      "frames": [
+        4,
+        8
+      ],
+      "desc": "中心星放大（v2 限制在约 50px 内），周围星星出现并开始向外移动"
+    },
+    {
+      "name": "散开 spread",
+      "frames": [
+        8,
+        16
+      ],
+      "desc": "v2 星星从第 8 帧起继续向外散开成环，不再挤在中心"
+    },
+    {
+      "name": "闪烁 twinkle",
+      "frames": [
+        17,
+        35
+      ],
+      "desc": "星星缓慢外移、旋转、闪烁，周围小光点"
+    },
+    {
+      "name": "淡出 fade",
+      "frames": [
+        36,
+        63
+      ],
+      "desc": "星星逐个缩小淡出"
+    }
+  ],
+  "constraints": {
+    "maxSingleStarExtentPx": 51,
+    "measuredMaxPx": 48,
+    "measuredMaxFrame": 7,
+    "measureMethod": "每颗星单独渲染、旋转后缩到 128，取 alpha>25 的外接框较长边"
+  },
+  "anchor": {
+    "x": 0.5,
+    "y": 0.5,
+    "note": "中心对齐"
+  },
+  "aiInputs": [
+    "_src/ai_sparkle_stars.jpg"
+  ],
+  "pipeline": "_src/build_sparkle.py"
+}

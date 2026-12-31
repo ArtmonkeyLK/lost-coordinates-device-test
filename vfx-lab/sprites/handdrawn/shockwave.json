@@ -1,0 +1,68 @@
+{
+  "id": "shockwave",
+  "effect": "冲击波",
+  "file": "shockwave.png",
+  "loop": false,
+  "sheetWidth": 1024,
+  "sheetHeight": 1024,
+  "frameWidth": 128,
+  "frameHeight": 128,
+  "columns": 8,
+  "rows": 8,
+  "frameCount": 64,
+  "fps": 30,
+  "frameOrder": "row-major, left to right, top to bottom, starting at top-left",
+  "alpha": "straight",
+  "blend": "normal",
+  "source": "handdrawn-ai-assisted",
+  "phases": [
+    {
+      "name": "星形闪光 star flash",
+      "frames": [
+        0,
+        8
+      ],
+      "desc": "中心金色八角星闪光（与星芒同一套素材）放大后缩小淡出"
+    },
+    {
+      "name": "扩散 expand",
+      "frames": [
+        3,
+        24
+      ],
+      "desc": "暖金与白色水粉笔触冲击环向外扩散，后面跟随一圈较淡的副环；环边有小星和光点碎屑"
+    },
+    {
+      "name": "变细淡出 thin & fade",
+      "frames": [
+        25,
+        44
+      ],
+      "desc": "环继续外扩，越来越细、越来越淡，约第 44 帧消失"
+    },
+    {
+      "name": "空帧 empty",
+      "frames": [
+        45,
+        63
+      ],
+      "desc": "完全透明"
+    }
+  ],
+  "anchor": {
+    "x": 0.5,
+    "y": 0.5,
+    "note": "中心对齐"
+  },
+  "aiInputs": [
+    "_src/ai_shockwave_parts.jpg",
+    "_src/ai_sparkle_stars.jpg"
+  ],
+  "pipeline": "_src/build_shockwave.py",
+  "constraints": {
+    "centerStarShape": "eight-pointed star",
+    "maxCenterStarExtentPx": 51,
+    "measuredMaxPx": 46
+  },
+  "version": "2.1"
+}
