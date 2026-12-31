@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
     <link rel="icon" href="data:," />
     <title>云端宇宙 VFX Library — 双风格 Three.js 特效演示与烘焙台</title>
-    <script type="module" crossorigin src="./assets/index-Cs8M2Jfw.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BiJgP2S7.css">
+    <script type="module" crossorigin src="./assets/index-BxUtdFEU.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CZVDWLdY.css">
   </head>
   <body>
     <div id="app">
@@ -38,12 +38,20 @@
           <input id="file-import-input" type="file" accept="application/json,.json" hidden />
         </div>
         <nav class="cat-tabs" id="cat-tabs"></nav>
+        <div class="sakuga-filters" id="sakuga-filters" hidden>
+          <div class="sakuga-badge">素材包效果 · 不随双风格切换 · 按需加载 _1024 WebP</div>
+          <div class="sakuga-filter-row">
+            <select id="sakuga-el-filter" aria-label="按元素筛选"></select>
+            <select id="sakuga-cat-filter" aria-label="按类型筛选"></select>
+          </div>
+        </div>
         <div class="effect-list" id="effect-list"></div>
         <footer class="hint">
           点击场景：触发「点击涟漪 + 放置星尘」<br />
           拖动：旋转视角 · 滚轮：缩放
         </footer>
         <div class="credits" id="credits-box">
+          <div>SAKUGA: <strong>VFX: KanaWorks_AI (@KanaWorks_AI)</strong> · <a href="https://github.com/kanaworksai-hue/kanaworks-sakuga-vfx" target="_blank" rel="noreferrer">GitHub</a> (<a data-asset-link="sakuga/LICENSE.md" href="./sakuga/LICENSE.md" target="_blank" rel="noreferrer">Asset License 1.0</a>)</div>
           <div>Credits: VFX by <a href="https://vinish.dev/free-vfx" target="_blank" rel="noreferrer">vinish.dev</a> (https://vinish.dev/free-vfx), CC BY 4.0</div>
           <div>Handdrawn (lightning/sparkle_burst/magic_aura/shockwave): AI 辅助合成（GenerateImage + Python/Pillow/NumPy，v2.1，见 <a data-asset-link="sprites/handdrawn/AI-NOTICE.md" href="./sprites/handdrawn/AI-NOTICE.md" target="_blank" rel="noreferrer">AI-NOTICE.md</a>）</div>
         </div>
@@ -67,6 +75,7 @@
             </div>
           </div>
           <div class="bake-meta" id="bake-meta"></div>
+          <div class="bake-license-note" id="bake-license-note">许可提示：导出的 Canvas 2D 精灵表仅供内部项目使用，禁止作为素材包再分发；使用 SAKUGA 效果时须保留署名 VFX: KanaWorks_AI (@KanaWorks_AI)。</div>
           <div class="bake-actions">
             <button id="btn-dl-png" class="btn primary">下载 PNG 精灵表</button>
             <button id="btn-dl-json" class="btn">下载 JSON 帧数据</button>
